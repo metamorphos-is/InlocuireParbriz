@@ -15,6 +15,7 @@ class EditLead extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            LeadResource::sendLinkAction(),
             DeleteAction::make()->label('Șterge'),
         ];
     }

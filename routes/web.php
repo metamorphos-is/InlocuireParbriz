@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\LeadLinkController;
 use App\Http\Controllers\SeoPageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\VehiclePageController;
@@ -65,5 +66,10 @@ Route::get('/cerere-oferta', [LeadController::class, 'create'])->name('lead.crea
 Route::post('/cerere-oferta', [LeadController::class, 'store'])->middleware('throttle:6,1')->name('lead.store');
 Route::get('/cerere-oferta/multumim', [LeadController::class, 'thanks'])->name('lead.thanks');
 Route::redirect('/solicita-oferta', '/cerere-oferta');
+
+// Link privat de cerere pentru furnizori (noindex, fără cont), plată Stripe
+Route::get('/c/{token}/{key?}', [LeadLinkController::class, 'show'])->where(['token' => '[A-Za-z0-9]{6,16}', 'key' => '[A-Za-z0-9]{16,40}'])->middleware('throttle:60,1')->name('lead.link');
+Route::post('/c/{token}/plata', [LeadLinkController::class, 'pay'])->where('token', '[A-Za-z0-9]{6,16}')->middleware('throttle:10,1')->name('lead.link.pay');
+Route::post('/stripe/webhook', [LeadLinkController::class, 'webhook'])->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)->name('stripe.webhook');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

@@ -67,8 +67,16 @@ class SiteSettings extends Page implements HasSchemas
         $smso = (array) SiteSetting::getValue('smso', []);
         $seo = (array) SiteSetting::getValue('seo', []);
         $dfs = (array) SiteSetting::getValue('dataforseo', []);
+        $unlock = (array) SiteSetting::getValue('lead_unlock', []);
 
         $this->form->fill([
+            'unlock' => [
+                'default_price' => $unlock['default_price'] ?? 50,
+                'auto_send' => (bool) ($unlock['auto_send'] ?? false),
+                'auto_send_max' => $unlock['auto_send_max'] ?? 5,
+                'stripe_secret' => '',
+                'stripe_webhook_secret' => '',
+            ],
             'company' => Company::all(),
             'brand' => [
                 'name' => $brand['name'] ?? 'inlocuireparbriz.ro',
@@ -114,6 +122,7 @@ class SiteSettings extends Page implements HasSchemas
         $smtp = (array) SiteSetting::getValue('smtp', []);
         $smso = (array) SiteSetting::getValue('smso', []);
         $dfs = (array) SiteSetting::getValue('dataforseo', []);
+        $unlock = (array) SiteSetting::getValue('lead_unlock', []);
 
         return $schema
             ->components([
@@ -219,6 +228,24 @@ class SiteSettings extends Page implements HasSchemas
                             ->autocomplete('new-password')
                             ->helperText(SettingSecret::isSet(((array) SiteSetting::getValue('antispam', []))['turnstile_secret'] ?? null) ? 'Cheie salvată (mascată). Lasă gol pentru a o păstra.' : 'Nicio cheie salvată.'),
                     ]),
+                Section::make('Link cereri pentru parteneri + plată (Stripe)')
+                    ->columns(2)
+                    ->description('Linkul /c/… arată cererea fără datele clientului; după plată, partenerul le vede exclusiv. Webhook Stripe: '.url('/stripe/webhook').' (eveniment checkout.session.completed).')
+                    ->schema([
+                        TextInput::make('unlock.default_price')->label('Preț implicit deblocare')->numeric()->minValue(1)->suffix('lei')->required(),
+                        TextInput::make('unlock.auto_send_max')->label('Max. parteneri la trimitere automată')->numeric()->minValue(1)->maxValue(50),
+                        Toggle::make('unlock.auto_send')->label('Trimite automat cererile noi la partenerii din orașul cererii')->columnSpanFull(),
+                        TextInput::make('unlock.stripe_secret')
+                            ->label('Stripe Secret key (sk_live_…)')
+                            ->password()
+                            ->autocomplete('new-password')
+                            ->helperText(SettingSecret::isSet($unlock['stripe_secret'] ?? null) ? 'Cheie salvată (mascată). Lasă gol pentru a o păstra.' : 'Din dashboard.stripe.com → Developers → API keys.'),
+                        TextInput::make('unlock.stripe_webhook_secret')
+                            ->label('Stripe Webhook secret (whsec_…)')
+                            ->password()
+                            ->autocomplete('new-password')
+                            ->helperText(SettingSecret::isSet($unlock['stripe_webhook_secret'] ?? null) ? 'Secret salvat (mascat). Lasă gol pentru a-l păstra.' : 'Opțional, dar recomandat.'),
+                    ]),
                 Section::make('SEO')
                     ->schema([
                         Toggle::make('seo.noindex')
@@ -274,6 +301,14 @@ class SiteSettings extends Page implements HasSchemas
             ? SettingSecret::protect($dfs['password'])
             : ($oldDfs['password'] ?? '');
         SiteSetting::setValue('dataforseo', array_merge($oldDfs, $dfs));
+
+        $oldUnlock = (array) SiteSetting::getValue('lead_unlock', []);
+        $unlock = $state['unlock'] ?? [];
+        foreach (['stripe_secret', 'stripe_webhook_secret'] as $k) {
+            $unlock[$k] = filled($unlock[$k] ?? null) ? SettingSecret::protect(trim($unlock[$k])) : ($oldUnlock[$k] ?? '');
+        }
+        $unlock['auto_send'] = (bool) ($unlock['auto_send'] ?? false);
+        SiteSetting::setValue('lead_unlock', array_merge($oldUnlock, $unlock));
 
         SiteSetting::setValue('company', array_merge(Company::DEFAULTS, $state['company'] ?? [], [
             'is_test' => (bool) ($state['company']['is_test'] ?? false),

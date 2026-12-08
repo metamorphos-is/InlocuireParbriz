@@ -22,11 +22,24 @@ class Lead extends Model
         'preferred_date', 'preferred_time', 'customer_type', 'insurance_casco',
         'urgency', 'preferred_schedule', 'status', 'assigned_provider_id',
         'agreed_amount', 'source', 'landing_path', 'consent_at', 'marketing_consent', 'ip_hash',
+        'unlock_token', 'unlock_price', 'link_sent_at', 'paid_at', 'paid_amount',
+        'paid_phone', 'paid_email', 'paid_owner_key', 'stripe_session_id',
     ];
+
+    protected $hidden = ['paid_owner_key'];
+
+    public function isPaid(): bool
+    {
+        return $this->paid_at !== null;
+    }
 
     protected function casts(): array
     {
         return [
+            'unlock_price' => 'decimal:2',
+            'paid_amount' => 'decimal:2',
+            'link_sent_at' => 'datetime',
+            'paid_at' => 'datetime',
             'urgency' => 'boolean',
             'insurance_casco' => 'boolean',
             'marketing_consent' => 'boolean',

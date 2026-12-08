@@ -187,6 +187,47 @@ class LeadNotifier
         }
     }
 
+    /**
+     * SMS cu linkul privat al cererii (lead.link_sms / lead.link_paid_sms): textul se scurtează,
+     * linkul rămâne întreg, fără diacritice (max. 160 caractere).
+     */
+    public function sendLinkSms(Lead $lead, string $to, string $templateKey, string $link): bool
+    {
+        $defaults = [
+            'lead.link_sms' => 'inlocuireparbriz.ro: cerere noua {category}, {vehicle_brand} {vehicle_model}, {city}. Detalii: {link}',
+            'lead.link_paid_sms' => 'inlocuireparbriz.ro: client {customer_name}, tel {phone}. Detalii cerere: {link}',
+        ];
+        $smso = (array) SiteSetting::getValue('smso', []);
+        if (! ($smso['enabled'] ?? false)) {
+            $this->log('sms', $templateKey, $to, 'skipped', ['reason' => 'disabled'], $lead->id);
+
+            return false;
+        }
+
+        $tpl = NotificationTemplate::query()->where('key', $templateKey)->where('is_active', true)->first();
+        $template = $tpl?->body ?: ($defaults[$templateKey] ?? '{link}');
+        if (! str_contains($template, '{link}')) {
+            $template .= ' {link}';
+        }
+        $text = \Illuminate\Support\Str::ascii($this->render($template, $this->vars($lead)));
+        $text = preg_replace('/\s{2,}/', ' ', $text) ?? $text;
+        [$before, $after] = explode('{link}', $text, 2);
+        $room = 160 - strlen($link) - strlen($after);
+        if (strlen($before) > $room) {
+            $before = rtrim(substr($before, 0, max(0, $room - 1))).' ';
+        }
+
+        $digits = preg_replace('/\D+/', '', $to) ?? '';
+        if (str_starts_with($digits, '0') && strlen($digits) === 10) {
+            $digits = '4'.$digits;
+        }
+        $client = new SmsoClient((string) SettingSecret::reveal($smso['api_key'] ?? ''));
+        $result = $client->send('+'.$digits, $smso['sender'] ?? '', $before.$link.$after, 'transactional');
+        $this->log('sms', $templateKey, $to, $result['ok'] ? 'sent' : 'failed', $result, $lead->id);
+
+        return (bool) $result['ok'];
+    }
+
     public function notifyCustomerReceived(Lead $lead): void
     {
         if ($lead->phone) {

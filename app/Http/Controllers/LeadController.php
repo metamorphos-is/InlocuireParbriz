@@ -162,6 +162,12 @@ class LeadController extends Controller
 
                 Log::info('Lead nou salvat', ['reference' => $lead->reference, 'category' => $data['category']]);
 
+                try {
+                    app(\App\Services\LeadUnlockService::class)->autoSend($lead);
+                } catch (Throwable $e) {
+                    Log::warning('Auto-send link failed', ['reference' => $lead->reference, 'error' => $e->getMessage()]);
+                }
+
                 // Notificări (email admin + SMS confirmare client). Respectă comutatoarele din Setări;
                 // o eroare de trimitere nu are voie să piardă cererea.
                 try {

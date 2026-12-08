@@ -8,6 +8,7 @@ use App\Filament\Admin\Resources\Leads\Pages\ListLeads;
 use App\Filament\Admin\Resources\Leads\RelationManagers\NotesRelationManager;
 use App\Models\Lead;
 use App\Models\Provider;
+use App\Services\LeadUnlockService;
 use App\Services\LeadWorkflow;
 use App\Support\LeadStatus;
 use BackedEnum;
@@ -170,6 +171,13 @@ class LeadResource extends Resource
                     ->sortable(),
                 TextColumn::make('assignedProvider.company_name')->label('Prestator')->placeholder('Neatribuit')->sortable(),
                 TextColumn::make('agreed_amount')->label('Sumă agreată')->money('RON')->placeholder('—')->sortable(),
+                TextColumn::make('paid_at')
+                    ->label('Link')
+                    ->badge()
+                    ->state(fn (Lead $r) => $r->paid_at ? 'Achitată' : ($r->link_sent_at ? 'Trimisă' : '—'))
+                    ->color(fn (string $state) => match ($state) { 'Achitată' => 'success', 'Trimisă' => 'info', default => 'gray' })
+                    ->tooltip(fn (Lead $r) => $r->paid_at ? 'Plătit '.$r->paid_amount.' lei de '.$r->paid_phone.' la '.$r->paid_at->format('d.m.Y H:i') : null)
+                    ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
@@ -179,11 +187,13 @@ class LeadResource extends Resource
                     ->label('Neatribuite')
                     ->toggle()
                     ->query(fn (Builder $query) => $query->whereNull('assigned_provider_id')),
+                TernaryFilter::make('paid_at')->label('Achitată (link)')->nullable(),
                 SelectFilter::make('assigned_provider_id')->label('Prestator')->relationship('assignedProvider', 'company_name'),
                 SelectFilter::make('category_id')->label('Categorie')->relationship('category', 'name'),
                 SelectFilter::make('sector_id')->label('Sector')->relationship('sector', 'name'),
             ])
             ->recordActions([
+                static::sendLinkAction(),
                 static::assignAction(),
                 EditAction::make()->label('Deschide'),
             ])
@@ -206,6 +216,59 @@ class LeadResource extends Resource
                     DeleteBulkAction::make()->label('Șterge selecția'),
                 ]),
             ]);
+    }
+
+    /** Trimite linkul privat al cererii prin SMS: la un număr oarecare, la un furnizor sau la toți din zonă. */
+    public static function sendLinkAction(): Action
+    {
+        return Action::make('sendLink')
+            ->label('Trimite link')
+            ->icon(Heroicon::OutlinedPaperAirplane)
+            ->color('info')
+            ->hidden(fn (Lead $record) => $record->isPaid())
+            ->modalHeading(fn (Lead $record) => 'Trimite cererea '.$record->reference)
+            ->modalDescription(fn (Lead $record) => 'Link: '.app(LeadUnlockService::class)->link($record).' — furnizorul vede cererea fără datele clientului și plătește ca să le vadă.')
+            ->schema([
+                Select::make('provider_id')
+                    ->label('Furnizor (opțional)')
+                    ->options(fn () => Provider::query()->where('status', 'active')->orderBy('company_name')->get()
+                        ->mapWithKeys(fn ($p) => [$p->id => $p->company_name.($p->phone ? ' — '.$p->phone : '')])->all())
+                    ->searchable()
+                    ->live()
+                    ->afterStateUpdated(fn ($state, $set) => $set('phone', Provider::query()->find($state)?->phone)),
+                TextInput::make('phone')->label('Număr de telefon')->tel()->helperText('Orice număr, și dacă nu e furnizor. Gol + bifa de mai jos = doar furnizorii din zonă.'),
+                Toggle::make('zone')->label('Trimite și la toți furnizorii din orașul cererii'),
+                TextInput::make('price')->label('Preț deblocare')->numeric()->minValue(1)->suffix('lei')->required(),
+            ])
+            ->fillForm(fn (Lead $record) => ['price' => (float) ($record->unlock_price ?: LeadUnlockService::defaultPrice())])
+            ->action(function (Lead $record, array $data) {
+                $svc = app(LeadUnlockService::class);
+                $sent = [];
+                try {
+                    if (filled($data['phone'] ?? null)) {
+                        if ($svc->send($record, (string) $data['phone'], (float) $data['price'], $data['provider_id'] ? (int) $data['provider_id'] : null, auth()->id())) {
+                            $sent[] = $data['phone'];
+                        }
+                    }
+                    if (! empty($data['zone'])) {
+                        foreach ($svc->matchingProviders($record) as $p) {
+                            if ($p->phone !== ($data['phone'] ?? null) && $svc->send($record, (string) $p->phone, (float) $data['price'], $p->id, auth()->id())) {
+                                $sent[] = $p->phone;
+                            }
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    Notification::make()->title($e->getMessage())->danger()->send();
+
+                    return;
+                }
+                Notification::make()
+                    ->title($sent ? 'Link trimis la '.count($sent).' număr(e)' : 'Niciun SMS trimis')
+                    ->body('Link: '.$svc->link($record).($sent ? '' : ' — verifică SMSO / numărul / furnizorii din zonă.'))
+                    ->{$sent ? 'success' : 'warning'}()
+                    ->persistent()
+                    ->send();
+            });
     }
 
     public static function assignAction(): Action
