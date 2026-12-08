@@ -3,7 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Înlocuire parbriz în toată țara | inlocuireparbriz.ro')</title>
+    @php
+        // Titlurile lungi (articole, modele auto) pierd sufixul „| inlocuireparbriz.ro”, ca să nu fie tăiate în Google.
+        $pageTitle = trim($__env->yieldContent('title', 'Înlocuire parbriz în toată țara | inlocuireparbriz.ro'));
+        if (mb_strlen($pageTitle) > 65) {
+            $pageTitle = preg_replace('/\s+\|\s+inlocuireparbriz\.ro$/u', '', $pageTitle);
+        }
+    @endphp
+    <title>{{ $pageTitle }}</title>
     <meta name="description" content="@yield('description', 'Înlocuire, schimbare și montaj parbriz prin ateliere partenere verificate din orașul tău.')">
 
     {{-- Indexarea urmează comutatorul din admin → Setări site → SEO (meta + X-Robots-Tag + robots.txt) --}}

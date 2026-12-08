@@ -35,9 +35,11 @@ class SitemapController extends Controller
         }
 
         $posts = \App\Models\Post::query()->published()->orderByDesc('published_at')->get();
-        $urls[] = ['loc' => route('blog.index'), 'lastmod' => $posts->max('updated_at') ?? $deployedAt];
+        // Articolele programate (published_at în viitor la inserare) au lastmod = data apariției, nu data inserării.
+        $postDate = fn ($p) => max($p->published_at ?? $p->updated_at, $p->updated_at ?? $p->published_at);
+        $urls[] = ['loc' => route('blog.index'), 'lastmod' => $posts->map($postDate)->max() ?? $deployedAt];
         foreach ($posts as $post) {
-            $urls[] = ['loc' => $post->url(), 'lastmod' => $post->updated_at ?? $post->published_at ?? $deployedAt];
+            $urls[] = ['loc' => $post->url(), 'lastmod' => $postDate($post) ?? $deployedAt];
         }
 
         // Parbriz pe marcă și model: hub, mărci (doar cu modele publicate) și modele.

@@ -44,3 +44,10 @@ Schedule::call(fn () => Artisan::call('content:publish-next'))
     ->between('9:00', '20:00')
     ->name('content-publish-next')
     ->withoutOverlapping(10);
+
+// IndexNow: în ziua în care apare un articol (published_at azi, ora României), anunță Bing/Yandex.
+Schedule::call(fn () => Artisan::call('seo:indexnow-today'))
+    ->timezone('Europe/Bucharest')
+    ->dailyAt('09:20')
+    ->name('indexnow-today')
+    ->withoutOverlapping(10);

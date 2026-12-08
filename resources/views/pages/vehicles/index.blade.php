@@ -6,6 +6,7 @@
 
 @section('content')
 @include('partials.page-title', [
+    'crumbLd' => false,
     'title' => 'Parbriz pe marcă și model',
     'lead' => 'Același model poate avea mai multe parbrize: simplu, cu senzor de ploaie, încălzit sau cu suport pentru cameră. Alege mașina ta ca să vezi ce variante există și ce trebuie verificat înainte de comandă.',
     'crumbs' => [['Acasă', route('home')], ['Parbriz pe model', null]],

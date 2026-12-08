@@ -14,6 +14,7 @@
 @endphp
 <section class="ee-page-hero">
     <div class="container">
+        @include('partials.breadcrumb-ld', ['items' => [['Acasă', route('home')], [$meta['h1'], null]]])
         <nav class="ee-breadcrumb" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Acasă</a>
             <span>/</span>

@@ -6,6 +6,7 @@
 @section('content')
 <section class="ip-hero">
     <div class="container">
+        @include('partials.breadcrumb-ld', ['items' => $category ? [['Acasă', route('home')], ['Blog', route('blog.index')], [\App\Models\Post::CATEGORIES[$category], null]] : [['Acasă', route('home')], ['Blog', null]]])
         <nav class="ip-crumbs" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Acasă</a><span aria-hidden="true">›</span>
             @if ($category)

@@ -6,6 +6,7 @@
 
 @section('content')
 @include('partials.page-title', [
+    'crumbLd' => false,
     'title' => 'Întrebări frecvente despre parbriz',
     'lead' => 'Cele mai des întâlnite întrebări despre înlocuirea și reparația parbrizului, cu răspunsuri scurte și linkuri spre explicațiile complete.',
     'crumbs' => [['Acasă', route('home')], ['Întrebări frecvente', null]],

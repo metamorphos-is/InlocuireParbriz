@@ -15,3 +15,6 @@
         @endif
     </div>
 </section>
+@if (!empty($crumbs) && ($crumbLd ?? true))
+    @include('partials.breadcrumb-ld', ['items' => $crumbs])
+@endif

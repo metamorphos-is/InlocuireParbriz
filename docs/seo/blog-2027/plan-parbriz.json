@@ -1,0 +1,525 @@
+{
+ "site": "inlocuireparbriz.ro",
+ "plan": [
+  {
+   "n": 1,
+   "date": "2026-12-14",
+   "slug": "parbriz-aburit-interior-cauze",
+   "h1": "Parbriz aburit pe interior: cauze și cum îl dezaburești repede",
+   "primary_keyword": "dezaburire parbriz",
+   "volume": 390,
+   "service_link": "/reparatie-parbriz",
+   "angle": "umezeală în habitaclu, filtru polen, recirculare, AC iarna, peliculă grasă; când e semn de infiltrație"
+  },
+  {
+   "n": 2,
+   "date": "2026-12-21",
+   "slug": "lichid-parbriz-iarna-inghetat",
+   "h1": "Lichid de parbriz înghețat: ce faci și cum alegi lichidul de iarnă",
+   "primary_keyword": "lichid parbriz iarna",
+   "volume": 2400,
+   "service_link": "/reparatie-parbriz",
+   "angle": "temperatura de îngheț, diluare, duze înghețate, risc la parbriz ciobit; fără mărci"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-28",
+   "slug": "luneta-incalzita-nu-merge",
+   "h1": "Luneta încălzită nu mai funcționează: cauze și reparație",
+   "primary_keyword": "dezaburire luneta",
+   "volume": 90,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "siguranță, releu, papuc dezlipit, fir rezistiv rupt, kit de reparație vs lunetă nouă"
+  },
+  {
+   "n": 4,
+   "date": "2027-01-04",
+   "slug": "serie-sasiu-vin-parbriz-oferta",
+   "h1": "Seria de șasiu (VIN) și parbrizul: de ce îți cerem datele mașinii",
+   "primary_keyword": "serie sasiu parbriz",
+   "volume": 210,
+   "service_link": "/cerere-oferta",
+   "angle": "unde găsești VIN (talon, colț parbriz), cum identifică varianta corectă de sticlă, ce date trimiți"
+  },
+  {
+   "n": 5,
+   "date": "2027-01-11",
+   "slug": "marcaje-parbriz-cum-le-citesti",
+   "h1": "Marcajele de pe parbriz: cum citești codurile din colț",
+   "primary_keyword": "marcaje parbriz",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "omologare E, AS1/AS2, logo producător, anul fabricației (puncte), ce spun despre original vs aftermarket"
+  },
+  {
+   "n": 6,
+   "date": "2027-01-18",
+   "slug": "producatori-parbrize-ce-inseamna-marca",
+   "h1": "Pilkington, Saint-Gobain, Fuyao: ce înseamnă marca de pe parbriz",
+   "primary_keyword": "parbriz pilkington",
+   "volume": 1300,
+   "service_link": "/parbriz-auto",
+   "angle": "producători OE, aceeași fabrică/linie, ce contează mai mult decât marca; trimite la articolul existent original/OEM/aftermarket"
+  },
+  {
+   "n": 7,
+   "date": "2027-01-25",
+   "slug": "folii-auto-ce-e-legal",
+   "h1": "Folii auto: ce e legal pe parbriz, geamuri laterale și lunetă",
+   "primary_keyword": "folie parbriz",
+   "volume": 480,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "transmisia luminii, ITP, banda parasolar, folii de protecție anti-piatră; regulile se verifică la RAR"
+  },
+  {
+   "n": 8,
+   "date": "2027-02-01",
+   "slug": "geam-lateral-spart-furt",
+   "h1": "Geam lateral spart la furt sau vandalism: ce faci și cine plătește",
+   "primary_keyword": "geam lateral spart",
+   "volume": null,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "poliție, poze, protecție temporară, CASCO, sticlă securizată și cioburile din ușă"
+  },
+  {
+   "n": 9,
+   "date": "2027-02-08",
+   "slug": "oglinda-retrovizoare-dezlipita",
+   "h1": "Oglinda retrovizoare s-a dezlipit de pe parbriz: cum se lipește corect",
+   "primary_keyword": "cu ce se lipeste oglinda retrovizoare de parbriz",
+   "volume": 90,
+   "service_link": "/reparatie-parbriz",
+   "angle": "adeziv special, temperatură, poziția suportului, senzori pe oglindă; de ce siliconul nu ține"
+  },
+  {
+   "n": 10,
+   "date": "2027-02-15",
+   "slug": "parbriz-acustic-ce-este",
+   "h1": "Parbriz acustic: ce este și cum îl recunoști",
+   "primary_keyword": "parbriz acustic",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "folie fonoabsorbantă, marcaj, mașini care îl au, ce se întâmplă dacă pui unul obișnuit"
+  },
+  {
+   "n": 11,
+   "date": "2027-02-22",
+   "slug": "cheder-parbriz-rol-inlocuire",
+   "h1": "Chederul de parbriz: ce rol are și când se schimbă",
+   "primary_keyword": "cheder parbriz",
+   "volume": 260,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "cheder vs adeziv la mașinile moderne, ornamente, apă care intră, se schimbă odată cu parbrizul"
+  },
+  {
+   "n": 12,
+   "date": "2027-03-01",
+   "slug": "parbriz-spart-masina-leasing",
+   "h1": "Parbriz spart la o mașină în leasing: pașii corecți",
+   "primary_keyword": "parbriz masina leasing",
+   "volume": null,
+   "service_link": "/parbrize-flote-firme",
+   "angle": "notificare leasing, CASCO obligatoriu, atelier agreat, documente; flote"
+  },
+  {
+   "n": 13,
+   "date": "2027-03-08",
+   "slug": "duze-spalare-parbriz-infundate",
+   "h1": "Duzele de spălare a parbrizului nu mai stropesc: cauze și soluții",
+   "primary_keyword": "duze spalare parbriz",
+   "volume": 110,
+   "service_link": "/",
+   "angle": "înfundare, îngheț, pompă, furtun; reglaj jet; de ce contează pentru vizibilitate"
+  },
+  {
+   "n": 14,
+   "date": "2027-03-15",
+   "slug": "verificare-parbriz-masina-second-hand",
+   "h1": "Mașină second-hand: cum verifici parbrizul înainte să cumperi",
+   "primary_keyword": "verificare masina second hand parbriz",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "ciobituri, fisuri, marcaje diferite (înlocuit), adeziv vizibil, senzori; cost ascuns în negociere"
+  },
+  {
+   "n": 15,
+   "date": "2027-03-22",
+   "slug": "parbriz-banda-colorata-filtru-uv",
+   "h1": "Parbriz cu bandă colorată și filtru UV: ce înseamnă la comandă",
+   "primary_keyword": "parbriz banda colorata",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "bandă parasolar, sticlă atermică/tentată, UV, variante pe același model"
+  },
+  {
+   "n": 16,
+   "date": "2027-03-29",
+   "slug": "primavara-ciobituri-drumuri",
+   "h1": "Primăvara pe drum: de ce cresc ciobiturile și cum le eviți",
+   "primary_keyword": "ciobituri parbriz primavara",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "nisip și pietriș după iarnă, distanța față de camioane, drumuri în lucru, reparare rapidă"
+  },
+  {
+   "n": 17,
+   "date": "2027-04-05",
+   "slug": "amenda-parbriz-crapat",
+   "h1": "Poți primi amendă pentru parbriz crăpat? Ce trebuie să știi",
+   "primary_keyword": "amenda parbriz crapat",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "câmp vizual, poliție vs ITP (trimite la articolul ITP), responsabilitatea șoferului; fără citări inventate de articole de lege"
+  },
+  {
+   "n": 18,
+   "date": "2027-04-12",
+   "slug": "luneta-masina-tipuri-inlocuire",
+   "h1": "Luneta mașinii: tipuri, încălzire, antenă și ce verifici la înlocuire",
+   "primary_keyword": "luneta incalzita",
+   "volume": 0,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "securizată vs laminată, fir de încălzire, antenă integrată, ștergător spate, culoare"
+  },
+  {
+   "n": 19,
+   "date": "2027-04-19",
+   "slug": "trapa-plafon-panoramic-spart",
+   "h1": "Trapă sau plafon panoramic spart: ce se poate face",
+   "primary_keyword": "trapa sparta",
+   "volume": null,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "tipuri, protecție temporară, piese greu de găsit, CASCO"
+  },
+  {
+   "n": 20,
+   "date": "2027-04-26",
+   "slug": "grindina-parbriz-asigurare",
+   "h1": "Grindină pe mașină: parbriz, trapă și geamuri — ce acoperă asigurarea",
+   "primary_keyword": "grindina parbriz",
+   "volume": null,
+   "service_link": "/parbriz-pe-casco",
+   "angle": "CASCO vs RCA, constatare, poze, ordinea reparațiilor"
+  },
+  {
+   "n": 21,
+   "date": "2027-05-03",
+   "slug": "parbriz-utilitare-dube",
+   "h1": "Parbriz pentru utilitare și dube: ce e diferit",
+   "primary_keyword": "parbriz utilitara",
+   "volume": null,
+   "service_link": "/parbrize-flote-firme",
+   "angle": "dimensiuni, încălzire, senzori, timp de imobilizare, flote"
+  },
+  {
+   "n": 22,
+   "date": "2027-05-10",
+   "slug": "canicula-fisuri-parbriz-vara",
+   "h1": "Caniculă și aer condiționat: de ce se extind fisurile vara",
+   "primary_keyword": "fisura parbriz vara",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "șoc termic vara, parcarea la soare, AC pe parbriz, parasolar; pereche cu articolul de iarnă"
+  },
+  {
+   "n": 23,
+   "date": "2027-05-17",
+   "slug": "spalatorie-auto-parbriz-ciobit",
+   "h1": "Spălătoria auto cu parbrizul ciobit sau proaspăt montat: când e sigur",
+   "primary_keyword": "spalatorie parbriz nou",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "presiune, perii, timp de întărire a adezivului, apă rece pe sticlă fierbinte"
+  },
+  {
+   "n": 24,
+   "date": "2027-05-24",
+   "slug": "checklist-vacanta-geamuri-auto",
+   "h1": "Înainte de vacanța cu mașina: checklist pentru parbriz și vizibilitate",
+   "primary_keyword": "verificari masina inainte de vacanta",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "ciobituri, ștergătoare (trimite la articolul existent), lichid, kit de urgență, drumuri lungi"
+  },
+  {
+   "n": 25,
+   "date": "2027-05-31",
+   "slug": "sticla-laminata-vs-securizata",
+   "h1": "Sticlă laminată vs securizată: de ce parbrizul nu se sparge ca geamul lateral",
+   "primary_keyword": "sticla laminata auto",
+   "volume": null,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "PVB, cioburi mici, siguranță, de ce lateralele laminate apar la unele mașini"
+  },
+  {
+   "n": 26,
+   "date": "2027-06-07",
+   "slug": "rolul-parbrizului-in-siguranta",
+   "h1": "Rolul parbrizului în siguranța mașinii: rigiditate și airbag",
+   "primary_keyword": "rol parbriz siguranta",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "structură, sprijin airbag pasager, montaj corect, de ce contează adezivul"
+  },
+  {
+   "n": 27,
+   "date": "2027-06-14",
+   "slug": "franciza-casco-parbriz",
+   "h1": "Franciza CASCO și parbrizul: când merită să plătești din buzunar",
+   "primary_keyword": "franciza casco parbriz",
+   "volume": null,
+   "service_link": "/parbriz-pe-casco",
+   "angle": "franciză, bonus/malus, reparație vs înlocuire, calcul simplu cu exemple fără prețuri inventate"
+  },
+  {
+   "n": 28,
+   "date": "2027-06-21",
+   "slug": "parbriz-masini-electrice-hibride",
+   "h1": "Parbrize pentru mașini electrice și hibride: ce e diferit",
+   "primary_keyword": "parbriz masina electrica",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "acustic, atermic, ADAS, încălzire, HUD; disponibilitate"
+  },
+  {
+   "n": 29,
+   "date": "2027-06-28",
+   "slug": "parbriz-masini-vechi-rare",
+   "h1": "Parbriz pentru mașini vechi sau rare: cum găsești sticla potrivită",
+   "primary_keyword": "parbriz masina veche",
+   "volume": null,
+   "service_link": "/cerere-oferta",
+   "angle": "cod piesă, comenzi speciale, cheder clasic, termene mai lungi"
+  },
+  {
+   "n": 30,
+   "date": "2027-07-05",
+   "slug": "geam-electric-nu-urca-macara",
+   "h1": "Geamul electric nu mai urcă: macara, motor sau geam?",
+   "primary_keyword": "geam electric nu urca",
+   "volume": null,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "diagnostic simplu, geam ieșit din ghidaj, macara ruptă, siguranță; ce face atelierul de sticlă vs electrician auto"
+  },
+  {
+   "n": 31,
+   "date": "2027-07-12",
+   "slug": "oglinda-laterala-sticla-sparta",
+   "h1": "Oglinda laterală spartă: se schimbă doar sticla?",
+   "primary_keyword": "sticla oglinda laterala",
+   "volume": null,
+   "service_link": "/inlocuire-luneta-si-geamuri-laterale",
+   "angle": "sticlă cu încălzire, asferică, carcasă, legal să circuli"
+  },
+  {
+   "n": 32,
+   "date": "2027-07-19",
+   "slug": "curatare-rasina-gudron-parbriz",
+   "h1": "Rășină, gudron și insecte pe parbriz: cum le cureți fără zgârieturi",
+   "primary_keyword": "curatare parbriz",
+   "volume": null,
+   "service_link": "/",
+   "angle": "produse potrivite, ce să nu folosești, lamă de răzuit, ștergătoare"
+  },
+  {
+   "n": 33,
+   "date": "2027-07-26",
+   "slug": "pelicula-grasa-interior-parbriz",
+   "h1": "Pelicula grasă de pe interiorul parbrizului: de unde vine și cum o cureți",
+   "primary_keyword": "curatare parbriz interior",
+   "volume": null,
+   "service_link": "/",
+   "angle": "plastice noi, fum, încălzire; laveta de microfibră, două lavete; orbire noaptea"
+  },
+  {
+   "n": 34,
+   "date": "2027-08-02",
+   "slug": "garantie-parbriz-ce-acopera",
+   "h1": "Garanția la parbriz: ce acoperă și ce nu",
+   "primary_keyword": "garantie parbriz",
+   "volume": null,
+   "service_link": "/cerere-oferta",
+   "angle": "defecte de montaj vs impacturi noi, infiltrații, documente păstrate"
+  },
+  {
+   "n": 35,
+   "date": "2027-08-09",
+   "slug": "parbriz-autorulota-camper",
+   "h1": "Parbriz pentru autorulotă și camper: ce trebuie să știi",
+   "primary_keyword": "parbriz autorulota",
+   "volume": null,
+   "service_link": "/parbrize-flote-firme",
+   "angle": "șasiu de bază vs carosare, dimensiuni mari, termene, transport"
+  },
+  {
+   "n": 36,
+   "date": "2027-08-16",
+   "slug": "parbriz-sablat-nisip-mat",
+   "h1": "Parbriz „sablat” de nisip și pietriș: când se schimbă",
+   "primary_keyword": "parbriz sablat",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "micro-ciobituri, orbire la soare și faruri, polish vs înlocuire (trimite la articolul polish)"
+  },
+  {
+   "n": 37,
+   "date": "2027-08-23",
+   "slug": "parbriz-delaminat-pete-margini",
+   "h1": "Parbriz delaminat: pete albe sau bule pe margini",
+   "primary_keyword": "parbriz delaminat",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "folie PVB, umezeală, vechime, garanție, siguranță"
+  },
+  {
+   "n": 38,
+   "date": "2027-08-30",
+   "slug": "suport-telefon-camera-bord-parbriz",
+   "h1": "Suport de telefon, cameră de bord și GPS pe parbriz: unde le pui",
+   "primary_keyword": "ventuze parbriz",
+   "volume": 140,
+   "service_link": "/",
+   "angle": "câmpul vizual, zona oglinzii, senzori și camere ADAS, urme de ventuză"
+  },
+  {
+   "n": 39,
+   "date": "2027-09-06",
+   "slug": "abtibilduri-parbriz-cum-le-scoti",
+   "h1": "Abțibilduri pe parbriz: unde se lipesc și cum le scoți fără zgârieturi",
+   "primary_keyword": "mesaje de pus in parbriz",
+   "volume": 110,
+   "service_link": "/",
+   "angle": "zona permisă, încălzire cu uscător, lamă de plastic, reziduuri"
+  },
+  {
+   "n": 40,
+   "date": "2027-09-13",
+   "slug": "parbriz-atermic-gps-taxa",
+   "h1": "Parbriz atermic (metalizat): de ce nu merge GPS-ul sau tagul de taxă",
+   "primary_keyword": "parbriz atermic",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "strat metalic, zona decupată pentru tag, cum îl recunoști, la comandă"
+  },
+  {
+   "n": 41,
+   "date": "2027-09-20",
+   "slug": "piatra-camion-despagubire",
+   "h1": "Piatră de la camionul din față: poți cere despăgubire?",
+   "primary_keyword": "piatra parbriz camion",
+   "volume": null,
+   "service_link": "/parbriz-pe-casco",
+   "angle": "dovezi, cameră de bord, RCA-ul celuilalt, realism; CASCO ca variantă practică"
+  },
+  {
+   "n": 42,
+   "date": "2027-09-27",
+   "slug": "pete-curcubeu-ochelari-polarizati",
+   "h1": "Pete curcubeu pe parbriz văzute cu ochelari polarizați: e un defect?",
+   "primary_keyword": "pete parbriz ochelari polarizati",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "tensiuni în sticlă, sticlă securizată, normal vs defect"
+  },
+  {
+   "n": 43,
+   "date": "2027-10-04",
+   "slug": "cum-se-fabrica-parbrizul",
+   "h1": "Cum se fabrică un parbriz: de la sticlă plană la laminat curbat",
+   "primary_keyword": "cum se fabrica parbrizul",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "float, tăiere, curbare, laminare, autoclavă, serigrafie"
+  },
+  {
+   "n": 44,
+   "date": "2027-10-11",
+   "slug": "reciclare-parbriz-vechi",
+   "h1": "Ce se întâmplă cu parbrizul vechi: reciclarea sticlei laminate",
+   "primary_keyword": "reciclare parbriz",
+   "volume": null,
+   "service_link": "/",
+   "angle": "separare PVB, ce face atelierul, mediu"
+  },
+  {
+   "n": 45,
+   "date": "2027-10-18",
+   "slug": "parbriz-panoramic-pana-pe-plafon",
+   "h1": "Parbriz panoramic (până pe plafon): ce e diferit la înlocuire",
+   "primary_keyword": "parbriz panoramic",
+   "volume": null,
+   "service_link": "/parbriz-auto",
+   "angle": "modele, cost, parasolare glisante, termene"
+  },
+  {
+   "n": 46,
+   "date": "2027-10-25",
+   "slug": "geamuri-tractoare-utilaje",
+   "h1": "Geamuri pentru tractoare și utilaje: cum se comandă",
+   "primary_keyword": "geam tractor",
+   "volume": null,
+   "service_link": "/parbrize-flote-firme",
+   "angle": "sticlă plană/curbată, măsurători, cod, montaj la fermă"
+  },
+  {
+   "n": 47,
+   "date": "2027-11-01",
+   "slug": "parbriz-taxi-ridesharing-imobilizare",
+   "h1": "Parbriz pentru taxi și ride-sharing: cum reduci zilele de imobilizare",
+   "primary_keyword": "parbriz taxi",
+   "volume": null,
+   "service_link": "/parbrize-flote-firme",
+   "angle": "programare, montaj la domiciliu/sediu, stoc, ADAS"
+  },
+  {
+   "n": 48,
+   "date": "2027-11-08",
+   "slug": "parbriz-incalzit-fire-vizibile-noaptea",
+   "h1": "Firele parbrizului încălzit și reflexiile noaptea: ce e normal",
+   "primary_keyword": "parbriz cu degivrare",
+   "volume": 90,
+   "service_link": "/parbriz-auto",
+   "angle": "fire subțiri vs strat invizibil, reflexii la faruri, adaptare; trimite la articolul existent despre parbrizul încălzit pentru recunoaștere"
+  },
+  {
+   "n": 49,
+   "date": "2027-11-15",
+   "slug": "vizibilitate-noaptea-parbriz",
+   "h1": "Vizibilitate slabă noaptea: cât contează parbrizul",
+   "primary_keyword": "vizibilitate noaptea parbriz",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "zgârieturi, peliculă, ștergătoare uzate, faruri; când e momentul de schimbat"
+  },
+  {
+   "n": 50,
+   "date": "2027-11-22",
+   "slug": "parbriz-ceata-ploaie-tratament",
+   "h1": "Ploaie torențială pe autostradă: cum păstrezi vizibilitatea",
+   "primary_keyword": "vizibilitate ploaie parbriz",
+   "volume": null,
+   "service_link": "/",
+   "angle": "viteză, ștergătoare, tratament hidrofob (trimite la articolul existent), aquaplanare"
+  },
+  {
+   "n": 51,
+   "date": "2027-11-29",
+   "slug": "ce-verifici-dupa-inlocuire-parbriz",
+   "h1": "Ce verifici în primele zile după înlocuirea parbrizului",
+   "primary_keyword": "dupa inlocuire parbriz",
+   "volume": null,
+   "service_link": "/pret-inlocuire-parbriz",
+   "angle": "bandă adezivă, spălătorie, geamuri întredeschise, senzori, ADAS; trimite la articolele despre durată și infiltrații"
+  },
+  {
+   "n": 52,
+   "date": "2027-12-06",
+   "slug": "iarna-checklist-geamuri-auto",
+   "h1": "Checklist de iarnă pentru parbriz, lunetă și geamuri",
+   "primary_keyword": "parbriz iarna",
+   "volume": null,
+   "service_link": "/reparatie-parbriz",
+   "angle": "rezumat sezonier cu trimiteri la articolele din blog; reparare ciobituri înainte de ger"
+  }
+ ]
+}
