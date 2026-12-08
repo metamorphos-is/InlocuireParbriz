@@ -16,6 +16,7 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -101,6 +102,22 @@ class LeadResource extends Resource
                         Toggle::make('urgency')->label('Urgent'),
                         Textarea::make('description')->label('Descriere')->rows(4)->columnSpanFull(),
                     ]),
+                Section::make('Mașină și geam')
+                    ->description('Datele completate de client în formularul de pe site.')
+                    ->columns(3)
+                    ->schema([
+                        TextInput::make('vehicle_brand')->label('Marcă')->maxLength(255),
+                        TextInput::make('vehicle_model')->label('Model')->maxLength(255),
+                        TextInput::make('vehicle_year')->label('An')->numeric()->minValue(1985)->maxValue(2100),
+                        TextInput::make('vehicle_vin')->label('Serie șasiu (VIN)')->maxLength(32)->copyable()->columnSpan(2),
+                        Select::make('glass_type')->label('Tip geam')->options(config('inlocuireparbriz.glass_types'))->placeholder('—'),
+                        CheckboxList::make('glass_features')
+                            ->label('Dotări cunoscute')
+                            ->options(config('inlocuireparbriz.glass_features') + ['nu_stiu' => 'Nu știu'])
+                            ->columns(2)
+                            ->columnSpan(2),
+                        Select::make('service_location_type')->label('Unde preferă montajul')->options(config('inlocuireparbriz.location_types'))->placeholder('—'),
+                    ]),
                 Section::make('Gestionare')
                     ->columns(2)
                     ->schema([
@@ -135,6 +152,12 @@ class LeadResource extends Resource
                 TextColumn::make('customer_name')->label('Client')->searchable(),
                 TextColumn::make('phone')->label('Telefon')->searchable()->copyable(),
                 TextColumn::make('category.name')->label('Categorie')->toggleable(),
+                TextColumn::make('vehicle')
+                    ->label('Mașina')
+                    ->state(fn (Lead $record) => trim(implode(' ', array_filter([$record->vehicle_brand, $record->vehicle_model, $record->vehicle_year]))) ?: null)
+                    ->placeholder('—')
+                    ->toggleable(),
+                TextColumn::make('vehicle_vin')->label('VIN')->searchable()->copyable()->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('sector.name')->label('Sector')->toggleable(),
                 IconColumn::make('urgency')->label('Urgent')->boolean()
                     ->trueIcon(Heroicon::OutlinedExclamationTriangle)->trueColor('danger')

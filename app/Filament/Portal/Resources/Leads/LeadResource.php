@@ -97,6 +97,24 @@ class LeadResource extends Resource
                         TextEntry::make('sector.name')->label('Sector')->placeholder('—'),
                         TextEntry::make('description')->label('Descriere')->placeholder('—')->columnSpanFull(),
                     ]),
+                Section::make('Mașină și geam')
+                    ->columns(3)
+                    ->schema([
+                        TextEntry::make('vehicle_brand')->label('Marcă')->placeholder('—'),
+                        TextEntry::make('vehicle_model')->label('Model')->placeholder('—'),
+                        TextEntry::make('vehicle_year')->label('An')->placeholder('—'),
+                        TextEntry::make('vehicle_vin')->label('Serie șasiu (VIN)')->placeholder('—')->copyable()->fontFamily('mono'),
+                        TextEntry::make('glass_type')->label('Tip geam')->placeholder('—')
+                            ->formatStateUsing(fn (?string $state) => config("inlocuireparbriz.glass_types.{$state}", $state)),
+                        TextEntry::make('service_location_type')->label('Unde preferă montajul')->placeholder('—')
+                            ->formatStateUsing(fn (?string $state) => config("inlocuireparbriz.location_types.{$state}", $state)),
+                        TextEntry::make('glass_features')->label('Dotări cunoscute')->placeholder('—')->columnSpanFull()
+                            ->state(fn (Lead $record) => array_map(
+                                fn ($f) => $f === 'nu_stiu' ? 'Nu știe' : config("inlocuireparbriz.glass_features.{$f}", $f),
+                                (array) $record->glass_features,
+                            ) ?: null)
+                            ->badge(),
+                    ]),
                 Section::make('Note')
                     ->schema([
                         // Doar notele proprii; notele interne ale administratorului nu sunt expuse.

@@ -139,6 +139,35 @@ class FilamentPanelsTest extends TestCase
         $this->assertDatabaseHas('lead_assignments', ['lead_id' => $lead->id, 'provider_id' => $provider->id]);
     }
 
+    public function test_vehicle_and_glass_details_are_visible_in_admin_and_portal(): void
+    {
+        [$providerUser, $provider] = $this->providerUser('A');
+        $lead = $this->lead([
+            'vehicle_brand' => 'Skoda', 'vehicle_model' => 'Octavia', 'vehicle_year' => 2017,
+            'vehicle_vin' => 'TMBJJ7NE8H0123456', 'glass_type' => 'parbriz',
+            'glass_features' => ['senzor_ploaie', 'incalzire'], 'service_location_type' => 'domiciliu',
+            'assigned_provider_id' => $provider->id, 'status' => 'atribuita',
+        ]);
+
+        $this->actingAs($this->admin());
+        Filament::setCurrentPanel('admin');
+        Livewire::test(EditLead::class, ['record' => $lead->getKey()])
+            ->assertSchemaStateSet([
+                'vehicle_brand' => 'Skoda', 'vehicle_model' => 'Octavia', 'vehicle_year' => 2017,
+                'vehicle_vin' => 'TMBJJ7NE8H0123456', 'glass_type' => 'parbriz',
+                'glass_features' => ['senzor_ploaie', 'incalzire'], 'service_location_type' => 'domiciliu',
+            ])
+            ->fillForm(['vehicle_vin' => 'TMBJJ7NE8H0999999'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        $this->assertSame('TMBJJ7NE8H0999999', $lead->fresh()->vehicle_vin);
+        $this->get('/admin/leads')->assertOk()->assertSee('Skoda Octavia 2017');
+
+        $this->actingAs($providerUser);
+        $this->get("/portal/leads/{$lead->id}")->assertOk()
+            ->assertSee('TMBJJ7NE8H0999999')->assertSee('Senzor de ploaie')->assertSee('La domiciliu / la adresa mea');
+    }
+
     public function test_admin_edit_lead_saves_amount(): void
     {
         $this->actingAs($this->admin());
