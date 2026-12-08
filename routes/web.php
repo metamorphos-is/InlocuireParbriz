@@ -70,6 +70,6 @@ Route::redirect('/solicita-oferta', '/cerere-oferta');
 // Link privat de cerere pentru furnizori (noindex, fără cont), plată Stripe
 Route::get('/c/{token}/{key?}', [LeadLinkController::class, 'show'])->where(['token' => '[A-Za-z0-9]{6,16}', 'key' => '[A-Za-z0-9]{16,40}'])->middleware('throttle:60,1')->name('lead.link');
 Route::post('/c/{token}/plata', [LeadLinkController::class, 'pay'])->where('token', '[A-Za-z0-9]{6,16}')->middleware('throttle:10,1')->name('lead.link.pay');
-Route::post('/stripe/webhook', [LeadLinkController::class, 'webhook'])->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)->name('stripe.webhook');
+Route::post('/stripe/webhook', [LeadLinkController::class, 'webhook'])->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class)->name('stripe.webhook');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
