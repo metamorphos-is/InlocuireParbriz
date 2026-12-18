@@ -29,7 +29,7 @@ class CityPagesTest extends TestCase
     {
         $this->seed();
         $cities = City::query()->withPublicPage()->get();
-        $this->assertCount(18, $cities);
+        $this->assertCount(22, $cities); // 18 din etapele 1–2 + 4 publicate imediat în etapa 3
 
         $titles = [];
         foreach ($cities as $city) {

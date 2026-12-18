@@ -20,7 +20,7 @@ class TitleCaseTest extends TestCase
 
         $allowed = ['București', 'Ilfov', 'Sector', 'Sectorul', 'România'];
         foreach (City::query()->get(['name', 'county']) as $c) {
-            array_push($allowed, $c->name, ...preg_split('/[\s-]+/u', $c->name), ...preg_split('/[\s-]+/u', (string) $c->county));
+            array_push($allowed, $c->name, ...preg_split('/\s+/u', $c->name), ...preg_split('/[\s-]+/u', $c->name), ...preg_split('/[\s-]+/u', (string) $c->county));
         }
 
         foreach (\App\Models\VehiclePage::query()->get(['brand_name', 'model_name']) as $v) {

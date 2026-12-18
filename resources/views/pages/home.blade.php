@@ -179,7 +179,7 @@
                         'Mai multe impacturi pe aceeași sticlă',
                     ],
                 ])
-                <p class="mt-4 mb-0"><a class="ee-link" href="{{ url('/reparatie-parbriz') }}">Află când se poate repara un parbriz →</a></p>
+                <p class="mt-4 mb-0"><a class="ee-link" href="{{ url('/reparatie-parbriz') }}">Reparație parbriz: când se poate repara o ciobitură sau o fisură →</a></p>
             </div>
         </div>
     </div>

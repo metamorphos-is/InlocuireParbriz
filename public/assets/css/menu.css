@@ -27,7 +27,7 @@
 .ip-logo__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--ip-ink); color: #fff; }
 .ip-logo__text { display: flex; flex-direction: column; font-family: var(--ee-font-head, 'Manrope', sans-serif); font-size: 1.2rem; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
 .ip-logo__name { white-space: nowrap; }
-.ip-logo__text strong { color: var(--ip-cta); font-weight: 800; }
+.ip-logo__text strong { color: #D9531A; font-weight: 800; } /* contrast ≥ 3:1 pe alb (text mare), WCAG AA */
 .ip-logo__text small { font-family: var(--ee-font-body, sans-serif); font-size: .72rem; font-weight: 500; color: var(--ip-muted); letter-spacing: 0; margin-top: 2px; }
 
 .ip-nav__list { list-style: none; margin: 0; padding: 0; }
@@ -51,8 +51,8 @@
 .ip-phone .ee-icon { color: var(--ip-cta); }
 
 .ip-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .6rem 1.15rem; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid transparent; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
-.ip-btn--cta { background: var(--ip-cta); color: #fff; box-shadow: 0 6px 16px -6px rgba(255, 112, 43, .6); }
-.ip-btn--cta:hover { background: var(--ip-cta-dark); color: #fff; }
+.ip-btn--cta { background: var(--ip-cta); color: #101827; box-shadow: 0 6px 16px -6px rgba(255, 112, 43, .6); }
+.ip-btn--cta:hover { background: var(--ip-cta-dark); color: #101827; }
 .ip-btn--ghost { border-color: var(--ip-line); color: var(--ip-ink); background: #fff; }
 .ip-btn--ghost:hover { border-color: var(--ip-ink); color: var(--ip-ink); }
 

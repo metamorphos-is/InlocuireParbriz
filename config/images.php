@@ -31,6 +31,22 @@ return [
         'parbriz-spart-multiple-impacturi' => ['alt' => 'Parbriz cu mai multe impacturi, care trebuie înlocuit', 'h' => 960],
         'parbriz-deteriorat-dupa-accident' => ['alt' => 'Parbriz deteriorat după un accident rutier', 'h' => 853],
         'sticla-parbriz-sparta-detaliu' => ['alt' => 'Detaliu de sticlă laminată spartă, cu fisuri ramificate', 'h' => 853],
+        // Fotografii Pexels (licență Pexels: utilizare gratuită, fără atribuire obligatorie), adăugate 18.12.2026. Surse: docs/IMAGINI.md.
+        'parbriz-autostrada-amurg' => ['alt' => 'Autostradă văzută prin parbriz, la apus, din postul șoferului', 'h' => 853],
+        'parbriz-ploaie-noaptea' => ['alt' => 'Parbriz cu picături de ploaie noaptea, cu luminile orașului în fundal', 'h' => 853],
+        'soare-in-parbriz-apus' => ['alt' => 'Șofer care conduce spre soarele de la apus, cu lumina puternică în parbriz', 'h' => 853],
+        'razuire-gheata-parbriz' => ['alt' => 'Gheață răzuită de pe parbriz într-o dimineață de iarnă, văzută din interior', 'h' => 853],
+        'parbriz-inghetat-dimineata' => ['alt' => 'Parbriz acoperit de brumă într-o dimineață geroasă', 'h' => 853],
+        'parbriz-ploaie-trafic-oras' => ['alt' => 'Parbriz cu ploaie și ștergătoare pornite, în traficul de oraș', 'h' => 853],
+        'vedere-prin-parbriz-drum-national' => ['alt' => 'Drum național văzut prin parbriz, cu oglinda retrovizoare și bordul în prim-plan', 'h' => 853],
+        'soare-prin-parbriz-habitaclu' => ['alt' => 'Lumina soarelui care intră prin parbriz în habitaclu, în timpul mersului', 'h' => 853],
+        'tehnician-evaluare-masina-atelier' => ['alt' => 'Tehnician care completează fișa de evaluare a unei mașini în atelier', 'h' => 853],
+        'parbriz-picaturi-ploaie-prim-plan' => ['alt' => 'Picături de apă pe parbrizul unei mașini, prim-plan', 'h' => 853],
+        'fisura-stea-sticla' => ['alt' => 'Fisuri în formă de stea în sticlă, după un impact de piatră', 'h' => 853],
+        'condus-iarna-drum-zapada' => ['alt' => 'Drum de iarnă cu zăpadă, văzut prin parbriz din interiorul mașinii', 'h' => 853],
+        'verificare-stergatoare-parbriz' => ['alt' => 'Mecanic care verifică brațul ștergătorului de parbriz, cu capota deschisă', 'h' => 853],
+        'curatare-parbriz-mecanic' => ['alt' => 'Mecanic care șterge parbrizul cu o lavetă, lângă compartimentul motorului', 'h' => 853],
+        'masina-pe-elevator-atelier' => ['alt' => 'Mașină ridicată pe elevator într-un atelier auto, verificată de un mecanic', 'h' => 853],
     ],
 
     // Paginile fixe: [imagine principală (hero + thumbnail Google), imagini în conținut].
@@ -72,5 +88,6 @@ return [
         'parbriz-original-oem-aftermarket' => 'montaj-parbriz-ventuze',
         'cat-dureaza-schimbarea-parbrizului' => 'montaj-parbriz-nou-doi-tehnicieni',
         'calibrare-adas-dupa-schimbarea-parbrizului' => 'reparatie-ciobitura-parbriz-tehnician',
+        'parbriz-heliomat-banda-colorata' => 'soare-prin-parbriz-habitaclu',
     ],
 ];

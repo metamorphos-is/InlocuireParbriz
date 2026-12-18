@@ -97,7 +97,8 @@ class SeoWave2Test extends TestCase
         $this->assertSame(45, PublishQueueItem::query()->pending()->count());
         $this->get('/parbriz-auto/renault/megane-2')->assertOk();
         $this->get('/blog/parbriz-iarna-fisuri')->assertOk();
-        $this->assertSame(10, VehiclePage::query()->models()->published()->count());
+        $wave3 = array_column((require database_path('data/vehicle-models-3.php'))['models'], 'slug');
+        $this->assertSame(10, VehiclePage::query()->models()->published()->whereNotIn('model_slug', $wave3)->count());
     }
 
     public function test_content_fits_mysql_column_lengths(): void

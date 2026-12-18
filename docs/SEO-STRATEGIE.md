@@ -98,3 +98,12 @@ Reguli păstrate: fără prețuri inventate (paginile de model explică variante
 
 ### Ordinea din coadă (≈ 45 de zile de la 26.11.2026)
 Modele mai întâi (1–9: Logan 3, Octavia 3, Golf 7, Duster, Focus 3, Megane 3, Passat B8, Sandero, BMW F30), apoi alternativ model / articol (parbriz spart, senzor de ploaie, silicon parbriz, ITP, parbriz încălzit, polish, infiltrații, lunetă spartă, tratament hidrofob, ștergătoare, HUD, cum alegi atelierul, CASCO sau RCA), apoi orașele (Botoșani, Focșani, Satu Mare, Zalău, Alba Iulia, Slobozia, Vaslui, Slatina). Publicate imediat: hub, 9 mărci, 10 modele cu volum mare (Passat B6, Golf 4, Octavia 2, Audi A4 B8, BMW E90, Focus 2, Astra H, Logan 1, Megane 2, Qashqai J10), `/intrebari-frecvente` și articolul de sezon „Parbrizul iarna”.
+
+## 7. Etapa 3 (18.12.2026): audit, orașe și modele noi
+
+Audit complet și date: `docs/AUDIT-SEO-2026-12.md`. Volume noi: DataForSEO (Google Ads + Labs, România), ~0,48 USD.
+
+- **16 orașe noi** (`database/data/city-pages-3.php`, ~6.100 căutări/lună însumate): Târgu Mureș, Drobeta-Turnu Severin, Târgoviște, Piatra Neamț (publicate imediat), apoi în coadă Turda, Alexandria, Râmnicu Vâlcea, Târgu Jiu, Deva, Călărași, Giurgiu, Rădăuți, Lugoj, Reșița, Tulcea, Roman. Cuvântul principal e forma cu volum maxim („parbrize mures”, „parbrize severin”, „parbrize valcea”, „parbrize tg jiu”).
+- **14 modele noi + 3 mărci** (`database/data/vehicle-models-3.php`, ~2.300/lună): Passat B5/B5.5, Audi A4 B7, BMW F10, Opel Astra G, Peugeot 307, Tesla Model 3 (imediat); A4 B6, A3 8P, BMW E60, E46, Volvo XC60, Megane 4, Fabia 2, Corsa C (în coadă, poziții 101+).
+- **Parbriz heliomat** (480 + 390 „folie heliomata parbriz”): articolul programat despre banda colorată a fost retargetat și publicat ca `/blog/parbriz-heliomat-banda-colorata` (301 de la slug-ul vechi).
+- `/inlocuire-parbriz-la-domiciliu` țintește deja „parbrize la domiciliu București” (390+390): **nu** creăm o pagină separată, ar canibaliza.

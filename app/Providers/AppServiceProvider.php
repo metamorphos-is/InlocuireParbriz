@@ -11,7 +11,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Reîncercare la conectarea MySQL (erori 500 intermitente pe Hostinger la cereri simultane).
+        $this->app->bind('db.connector.mysql', \App\Database\ResilientMySqlConnector::class);
     }
 
     /**

@@ -342,7 +342,7 @@ a:hover { color: var(--ee-navy); }
     text-decoration: none;
 }
 .ee-logo:hover { color: #fff; }
-.ee-logo strong { font-weight: 800; color: var(--ee-amber); }
+.ee-logo strong { font-weight: 800; color: #D9531A; }
 .ee-logo__mark {
     display: inline-flex;
     align-items: center;
