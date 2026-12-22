@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\City;
+use App\Support\CityGeo;
 use Illuminate\View\View;
 
 class CityPageController extends Controller
@@ -11,10 +12,22 @@ class CityPageController extends Controller
     {
         $model = City::query()->withPublicPage()->where('slug', $city)->firstOrFail();
 
-        $nearby = City::query()->withPublicPage()
-            ->where('region', $model->region)->where('id', '!=', $model->id)
-            ->orderBy('sort_order')->limit(6)->get();
+        return view('pages.city', ['city' => $model, 'nearby' => CityGeo::nearest($model)]);
+    }
 
-        return view('pages.city', ['city' => $model, 'nearby' => $nearby]);
+    /** „Reparații parbrize + oraș” — conținutul stă în config/repair-cities.php. */
+    public function repair(string $city): View
+    {
+        $page = config("repair-cities.{$city}");
+        abort_unless($page, 404);
+        $model = City::query()->where('slug', $city)->first();
+
+        return view('pages.city-repair', [
+            'slug' => $city,
+            'page' => $page,
+            'cityName' => $model?->name ?? $page['name'],
+            'active' => $model?->hasActiveCoverage() ?? false,
+            'others' => collect(config('repair-cities'))->except($city),
+        ]);
     }
 }

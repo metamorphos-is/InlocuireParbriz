@@ -30,6 +30,11 @@ class SitemapController extends Controller
             $urls[] = ['loc' => $city->url(), 'lastmod' => $city->updated_at ?? $deployedAt];
         }
 
+        $repairAt = Carbon::createFromTimestamp(@filemtime(config_path('repair-cities.php')) ?: $deployedAt->timestamp);
+        foreach (array_keys(config('repair-cities', [])) as $slug) {
+            $urls[] = ['loc' => url('/reparatie-parbriz-'.$slug), 'lastmod' => $repairAt];
+        }
+
         foreach (range(1, 6) as $n) {
             $urls[] = ['loc' => url("/inlocuire-parbriz-bucuresti/sector-{$n}"), 'lastmod' => $deployedAt];
         }
@@ -108,6 +113,7 @@ class SitemapController extends Controller
             $path === '/cerere-oferta' => ['0.8', 'monthly'],
             str_starts_with($path, '/inlocuire-parbriz-bucuresti/sector-') => ['0.7', 'weekly'],
             str_starts_with($path, '/inlocuire-parbriz-') => ['0.8', 'weekly'], // orașe
+            str_starts_with($path, '/reparatie-parbriz-') => ['0.8', 'weekly'], // reparații pe oraș
             $path === '/parbriz-auto' => ['0.8', 'daily'],
             substr_count($path, '/') === 2 && str_starts_with($path, '/parbriz-auto/') => ['0.7', 'monthly'], // modele
             str_starts_with($path, '/parbriz-auto/') => ['0.7', 'weekly'], // mărci

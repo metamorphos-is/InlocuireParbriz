@@ -290,3 +290,6 @@
 .ip-photo--article { margin-top: 0; }
 .ip-photo--article img { border-radius: 18px; }
 @media (min-width: 768px) { .ee-steps--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* Bootstrap .g-5 (3rem) depășește padding-ul containerului pe ecrane mici → derulare orizontală. */
+@media (max-width: 991.98px) { .row.g-5 { --bs-gutter-x: 1.5rem; } }

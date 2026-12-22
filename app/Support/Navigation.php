@@ -9,6 +9,8 @@ use Throwable;
 /** Construiește meniul „Locații”: regiunile fixe din config + orașele publicate din admin, grupate pe regiuni. */
 final class Navigation
 {
+    public const MENU_CITIES = 10;
+
     /** @return array<int,array<string,mixed>> */
     public static function locationRegions(): array
     {
@@ -25,7 +27,15 @@ final class Navigation
             $cities = [];
         }
 
-        $regions = [$byKey['bucuresti'], $byKey['ilfov']];
+        $item = fn ($c) => [
+            'label' => $c['name'],
+            'hint' => $c['county'] ? 'județul '.$c['county'] : 'înlocuire și montaj',
+            'url' => '/inlocuire-parbriz-'.$c['slug'],
+            'title' => 'Parbrize '.$c['name'],
+        ];
+        $ilfov = $byKey['ilfov'];
+        $ilfov['items'] = array_map($item, array_values(array_filter($cities, fn ($c) => $c['region'] === 'bucuresti-ilfov')));
+        $regions = [$byKey['bucuresti'], $ilfov];
         $icons = ['transilvania' => 'map', 'banat-crisana' => 'map', 'moldova' => 'map', 'muntenia' => 'map', 'oltenia' => 'map', 'dobrogea' => 'map'];
 
         foreach (City::REGIONS as $key => $label) {
@@ -40,12 +50,9 @@ final class Navigation
                 'title' => "Înlocuire parbriz în {$label}",
                 'description' => 'Trimite cererea din orașul tău — îți confirmăm disponibilitatea unui atelier partener din zonă.',
                 'main' => ['label' => 'Cere ofertă din '.$label, 'url' => '/cerere-oferta?zona=alt_oras'],
-                'items' => array_map(fn ($c) => [
-                    'label' => $c['name'],
-                    'hint' => $c['county'] ? 'județul '.$c['county'] : 'înlocuire și montaj',
-                    'url' => '/inlocuire-parbriz-'.$c['slug'],
-                    'title' => 'Parbrize '.$c['name'],
-                ], $items),
+                // În meniu doar orașele cu cele mai multe căutări; lista completă e pe prima pagină (#orase).
+                'items' => array_map($item, array_slice($items, 0, self::MENU_CITIES)),
+                'total' => count($items),
             ];
         }
 

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Post;
 use App\Models\VehiclePage;
+use App\Support\Seo;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
@@ -33,6 +34,8 @@ class IndexNowToday extends Command
         } catch (\Throwable) {
             // tabelul poate lipsi pe o instalare veche
         }
+        // Orașele nu au published_at: updated_at se schimbă la publicare și la editarea conținutului.
+        $urls = $urls->merge(\App\Models\City::query()->withPublicPage()->whereBetween('updated_at', [$start, $end])->get()->map(fn ($c) => Seo::canonical('inlocuire-parbriz-'.$c->slug)));
         $urls = $urls->unique()->values();
         if ($urls->isEmpty()) {
             $this->info('Nimic publicat azi.');

@@ -48,6 +48,9 @@ Route::get('/inlocuire-parbriz-{city}', [CityPageController::class, 'show'])
     ->where('city', '(?!bucuresti$|ilfov$|la-domiciliu$)[a-z0-9-]+')
     ->name('city.show');
 
+// „Reparații parbrize + oraș” (config/repair-cities.php), doar în orașele cu volum mare.
+Route::get('/reparatie-parbriz-{city}', [CityPageController::class, 'repair'])->where('city', '[a-z0-9-]+')->name('city.repair');
+
 // Parbriz pe marcă și model (admin → SEO & Conținut → Mărci și modele auto).
 Route::get('/parbriz-auto', [VehiclePageController::class, 'index'])->name('vehicles.index');
 Route::get('/parbriz-auto/{brand}', [VehiclePageController::class, 'brand'])->where('brand', '[a-z0-9-]+')->name('vehicles.brand');

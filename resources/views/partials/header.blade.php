@@ -75,7 +75,7 @@
                                         <button type="button" role="tab" id="ip-loc-tab-{{ $region['key'] }}" aria-controls="ip-loc-panel-{{ $region['key'] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" @class(['ip-loc__tab', 'is-active' => $i === 0]) data-ip-tab="{{ $region['key'] }}">
                                             @include('partials.icon', ['name' => $region['icon'], 'size' => 20])
                                             <span>{{ $region['label'] }}</span>
-                                            @if (count($region['items']))<em>{{ count($region['items']) }}</em>@endif
+                                            @if (count($region['items']))<em>{{ $region['total'] ?? count($region['items']) }}</em>@endif
                                         </button>
                                     </li>
                                 @endforeach
@@ -98,6 +98,9 @@
                                                     </li>
                                                 @endforeach
                                             </ul>
+                                        @endif
+                                        @if (($region['total'] ?? 0) > count($region['items']))
+                                            <a class="ip-loc__main me-3" href="{{ url('/#orase') }}">Toate cele {{ $region['total'] }} orașe din {{ $region['label'] }}</a>
                                         @endif
                                         <a class="ip-loc__main" href="{{ url($region['main']['url']) }}">{{ $region['main']['label'] }} @include('partials.icon', ['name' => 'arrow', 'size' => 16])</a>
                                     </div>

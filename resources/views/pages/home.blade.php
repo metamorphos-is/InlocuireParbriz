@@ -127,6 +127,17 @@
     </div>
 </section>
 
+{{-- REPARAȚII PE ORAȘE --}}
+<section class="ee-section ee-section--alt" id="reparatii-orase">
+    <div class="container">
+        <div class="ip-section-head">
+            <h2 class="ip-section-title">Reparații parbrize pe orașe</h2>
+            <p>Ai doar o ciobitură sau o fisură mică? Vezi ce se poate repara și cum ceri o evaluare în orașul tău.</p>
+        </div>
+        @include('partials.repair-cities', ['items' => config('repair-cities')])
+    </div>
+</section>
+
 {{-- PARBRIZ PE MODEL --}}
 @php
     try {

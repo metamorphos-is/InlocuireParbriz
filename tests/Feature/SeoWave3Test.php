@@ -47,11 +47,9 @@ class SeoWave3Test extends TestCase
     {
         $this->seed();
 
-        $this->get('/inlocuire-parbriz-tulcea')->assertNotFound();
+        $this->get('/inlocuire-parbriz-tulcea')->assertOk(); // publicat în etapa 4
         $this->get('/parbriz-auto/volvo/xc60')->assertNotFound();
         $this->get('/parbriz-auto/volvo')->assertNotFound(); // marca apare doar când are un model publicat
-        $this->assertTrue(PublishQueueItem::query()->pending()->where('publishable_type', City::class)
-            ->whereIn('publishable_id', City::query()->where('slug', 'tulcea')->pluck('id'))->exists());
         $this->assertTrue(PublishQueueItem::query()->pending()->where('publishable_type', VehiclePage::class)
             ->whereIn('publishable_id', VehiclePage::query()->where('model_slug', 'xc60')->pluck('id'))->exists());
     }

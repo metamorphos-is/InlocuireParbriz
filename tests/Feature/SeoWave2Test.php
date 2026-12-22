@@ -55,14 +55,16 @@ class SeoWave2Test extends TestCase
         $this->artisan('content:publish-next')->assertSuccessful();
         $this->artisan('content:publish-next')->assertSuccessful(); // a doua rulare din aceeași zi nu mai publică nimic
 
-        $this->assertSame(1, PublishQueueItem::query()->whereNotNull('published_at')->count());
+        // Orașele publicate manual în etapa 4 nu se numără: verificăm doar publicarea automată.
+        $auto = fn () => PublishQueueItem::query()->whereNotNull('published_at')->whereNull('note')->count();
+        $this->assertSame(1, $auto());
         $this->get($path)->assertOk();
         $this->assertStringContainsString('https://inlocuireparbriz.ro'.$path.'</loc>', $this->get('/sitemap.xml')->getContent());
 
         // A doua zi se publică următorul.
         Carbon::setTestNow(now()->addDay()->setTime(10, 0));
         $this->artisan('content:publish-next')->assertSuccessful();
-        $this->assertSame(2, PublishQueueItem::query()->whereNotNull('published_at')->count());
+        $this->assertSame(2, $auto());
         Carbon::setTestNow();
     }
 
@@ -72,7 +74,10 @@ class SeoWave2Test extends TestCase
         $publisher = app(ContentPublisher::class);
 
         $postItem = PublishQueueItem::query()->where('publishable_type', Post::class)->firstOrFail();
+        // Etapa 4 a publicat toate orașele din coadă; repunem unul ca să verificăm mecanismul.
         $cityItem = PublishQueueItem::query()->where('publishable_type', City::class)->firstOrFail();
+        $cityItem->publishable->forceFill(['is_published' => false])->save();
+        $cityItem->update(['published_at' => null, 'note' => null]);
         $this->get($postItem->publishable->url())->assertNotFound();
         $this->get($cityItem->publishable->url())->assertNotFound();
 
@@ -94,7 +99,7 @@ class SeoWave2Test extends TestCase
 
         (require database_path('migrations/2026_11_25_100100_seed_seo_content_wave2.php'))->up();
 
-        $this->assertSame(45, PublishQueueItem::query()->pending()->count());
+        $this->assertSame(37, PublishQueueItem::query()->pending()->count()); // 45 fără cele 8 orașe publicate în etapa 4
         $this->get('/parbriz-auto/renault/megane-2')->assertOk();
         $this->get('/blog/parbriz-iarna-fisuri')->assertOk();
         $wave3 = array_column((require database_path('data/vehicle-models-3.php'))['models'], 'slug');

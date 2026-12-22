@@ -107,3 +107,13 @@ Audit complet și date: `docs/AUDIT-SEO-2026-12.md`. Volume noi: DataForSEO (Goo
 - **14 modele noi + 3 mărci** (`database/data/vehicle-models-3.php`, ~2.300/lună): Passat B5/B5.5, Audi A4 B7, BMW F10, Opel Astra G, Peugeot 307, Tesla Model 3 (imediat); A4 B6, A3 8P, BMW E60, E46, Volvo XC60, Megane 4, Fabia 2, Corsa C (în coadă, poziții 101+).
 - **Parbriz heliomat** (480 + 390 „folie heliomata parbriz”): articolul programat despre banda colorată a fost retargetat și publicat ca `/blog/parbriz-heliomat-banda-colorata` (301 de la slug-ul vechi).
 - `/inlocuire-parbriz-la-domiciliu` țintește deja „parbrize la domiciliu București” (390+390): **nu** creăm o pagină separată, ar canibaliza.
+
+## 8. Etapa 4 (22.12.2026): toate orașele cu căutări
+
+- **30 de localități noi** (`database/data/city-pages-4.php`), alese după volum (DataForSEO, ~1.200 de cuvinte, 0,18 USD). Localitățile fără volum măsurabil (ex. Sighișoara, Făurei) nu au pagină. „Ștefănești” e omis: rezultatele Google duc la reprezentanța Pilkington de lângă Pitești (căutare de navigare).
+- **Coada de orașe s-a publicat integral** la cererea proprietarului. Coada zilnică (1/zi) continuă cu modele auto și articole.
+- **Total: 72 de pagini de oraș + București și Ilfov.**
+- **16 pagini „Reparații parbrize + oraș”**: `/reparatie-parbriz-{oraș}`, conținut în `config/repair-cities.php`. Motiv: „reparații parbrize X” are doar 2–4/10 rezultate comune cu „parbrize X” (Serper, 6 orașe), deci altă intenție. Prag: minimum 140 de căutări/lună. „Parbrize auto X” are 6–7/10 comune → rămâne pe pagina de oraș, fără pagină separată.
+- „Orașe apropiate” se calculează după distanță (`config/city-geo.php`, `App\Support\CityGeo`). Oraș nou → adaugă și coordonatele.
+- Meniul „Locații” arată primele 10 orașe pe regiune; lista completă e pe prima pagină.
+- Paginile de oraș au acum și `FAQPage`, `containedInPlace` și `image` în schema.

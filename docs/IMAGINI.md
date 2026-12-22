@@ -33,3 +33,31 @@
 | verificare-stergatoare-parbriz | 8478215 | Sergey Meshkov |
 | curatare-parbriz-mecanic | 8478224 | Sergey Meshkov |
 | masina-pe-elevator-atelier | 8986132 | Artem Podrez |
+
+### Adăugate la 22.12.2026 (etapa 4)
+
+| Fișier | Pexels ID | Autor |
+|---|---|---|
+| sticla-fisurata-impact-central | 15205623 | Efrem  Efre |
+| taiere-adeziv-parbriz-tehnician | 11950155 | UK CAR GLASS |
+| mecanic-baza-parbriz | 8478212 | Sergey  Meshkov |
+| stergatoare-parbriz-prim-plan | 18371966 | Jonathan Borba |
+| trafic-oras-ploaie-parbriz | 27457264 | Hoài  Nam |
+| parbriz-nori-ploaie-drum | 20558049 | George  Zografidis |
+| frunze-toamna-parbriz | 13865547 | Atlantic Ambience |
+| drum-montan-iarna-parbriz | 7404308 | Pavel Danilyuk |
+| munti-vazuti-prin-parbriz | 9990573 | Мария Сусоева |
+| munte-apus-parbriz | 15711931 | Özkan Keklik |
+| atelier-auto-luminos | 33814736 | Renee Razumov |
+| atelier-vazut-prin-parbriz | 8985453 | Artem Podrez |
+| drum-litoral-masina | 29679513 | Mahmoud Yahyaoui |
+| masina-inzapezita-cartier | 15900146 | Vitali Adutskevich |
+| autostrada-dealuri-parbriz | 37975965 | zeynepshoots |
+| drum-padure-parbriz | 18762305 | Gülsüm Şener |
+| camion-drum-national-parbriz | 15886418 | Sami  Aksu |
+| centura-oras-parbriz | 20021120 | Thomas  balabaud |
+| apus-camp-parbriz | 3576685 | Toni Ferreira |
+| drum-toamna-parbriz | 26340873 | Berna |
+| ceata-drum-parbriz | 18762336 | Gülsüm Şener |
+| drum-ud-ceata-parbriz | 29546715 | Cedé Joey |
+| sosea-munte-trafic | 13492197 | Kaan Durmuş |

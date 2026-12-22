@@ -77,6 +77,7 @@
                     @if ($slug === 'inlocuire-parbriz-ilfov')
                         <h2>Ilfov — disponibilitate pe localitate</h2>
                         <p>Nu pretindem că acoperim automat tot județul. Scrie localitatea în formular; confirmăm în ofertă dacă și în ce condiții putem organiza montajul.</p>
+                        <p>Pagini cu detalii locale: <a href="{{ url('/inlocuire-parbriz-voluntari') }}">parbrize Voluntari și Pipera</a> și <a href="{{ url('/inlocuire-parbriz-otopeni') }}">parbrize Otopeni</a>.</p>
                     @endif
                 </div>
 
@@ -102,6 +103,15 @@
         </div>
     </div>
 </section>
+
+@if ($slug === 'reparatie-parbriz')
+<section class="ee-section">
+    <div class="container">
+        <h2 class="ip-section-title">Reparații parbrize în orașul tău</h2>
+        @include('partials.repair-cities', ['items' => config('repair-cities')])
+    </div>
+</section>
+@endif
 
 @if ($related->isNotEmpty() && $slug !== 'despre-noi')
 <section class="ee-section ee-section--alt">

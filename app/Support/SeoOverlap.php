@@ -38,6 +38,14 @@ final class SeoOverlap
             }
         }
 
+        foreach (config('repair-cities', []) as $slug => $page) {
+            $url = '/reparatie-parbriz-'.$slug;
+            $add($page['primary'], $url, 'Reparații: '.$page['name'], 'page', null, 'principal');
+            foreach ($page['secondary'] as $kw) {
+                $add($kw, $url, 'Reparații: '.$page['name'], 'page', null, 'secundar');
+            }
+        }
+
         try {
             foreach (City::query()->withPublicPage()->get(['id', 'name', 'slug', 'primary_keyword', 'secondary_keywords']) as $c) {
                 $url = '/inlocuire-parbriz-'.$c->slug;

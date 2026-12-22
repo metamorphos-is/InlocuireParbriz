@@ -13,7 +13,7 @@
     $leadUrl = route('lead.create', ['zona' => 'alt_oras', 'oras' => $city->name]);
     $services = [
         ['windshield', 'Înlocuire parbriz', 'Parbriz nou, pe varianta exactă de dotări', route('lead.create', ['zona' => 'alt_oras', 'oras' => $city->name, 'serviciu' => 'inlocuire-parbriz-bucuresti'])],
-        ['chip', 'Reparație ciobitură', 'Evaluăm dacă impactul se poate repara', url('/reparatie-parbriz')],
+        ['chip', 'Reparație ciobitură', 'Evaluăm dacă impactul se poate repara', url(config('repair-cities.'.$city->slug) ? '/reparatie-parbriz-'.$city->slug : '/reparatie-parbriz')],
         ['home', 'Montaj la adresă', 'Când locul și vremea permit o lipire corectă', url('/inlocuire-parbriz-la-domiciliu')],
         ['rear', 'Lunetă și geamuri laterale', 'Geam spate, portieră sau geam fix', url('/inlocuire-luneta-si-geamuri-laterale')],
         ['camera', 'Calibrare ADAS', 'Camera și senzorii după schimbare', url('/calibrare-adas')],
@@ -145,7 +145,7 @@
 @if ($nearby->isNotEmpty())
 <section class="ee-section ee-section--alt">
     <div class="container">
-        <h2 class="ip-section-title">Alte orașe din {{ \App\Models\City::REGIONS[$city->region] ?? 'zonă' }}</h2>
+        <h2 class="ip-section-title">Orașe apropiate de {{ $city->name }}</h2>
         <ul class="ip-city-links">
             @foreach ($nearby as $n)
                 <li><a href="{{ $n->url() }}">@include('partials.icon', ['name' => 'pin', 'size' => 16]) Parbrize {{ $n->name }}</a></li>
@@ -180,12 +180,18 @@
                 'serviceType' => 'Înlocuire și reparație parbriz',
                 'description' => $city->meta_description ?: $city->intro,
                 'provider' => ['@id' => url('/').'#organization'],
-                'areaServed' => ['@type' => 'City', 'name' => $city->name],
+                'areaServed' => array_filter(['@type' => 'City', 'name' => $city->name,
+                    'containedInPlace' => $city->county ? ['@type' => 'AdministrativeArea', 'name' => 'Județul '.$city->county] : null]),
+                'image' => \App\Support\Img::get($heroImg)['src'],
                 'url' => $city->url(),
+            ],
+            [
+                '@type' => 'FAQPage',
+                'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faq),
             ],
         ],
     ];
 @endphp
-<script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endpush
 @endsection
